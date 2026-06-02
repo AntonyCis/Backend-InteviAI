@@ -24,6 +24,7 @@ export const configurePassport = () => {
                         apellido: profile.name.familyName || "",
                         email: profile.emails[0].value,
                         googleId: profile.id,
+                        rol: "usuario",
                         confirmEmail: true
                     });
                     await usuario.save();
