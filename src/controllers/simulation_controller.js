@@ -5,79 +5,62 @@ import { generateInterviewQuestions, evaluateInterviewAnswers, parseCVToProfile 
 import pdf from '@cedrugs/pdf-parse'
 import { v2 as cloudinary } from 'cloudinary'
 
-
-// Configuración de Cloudinary (Asegúrate de tener las variables en .env)
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET
 })
 
-// --- Helper para subir Buffer a Cloudinary ---
 const uploadBufferToCloudinary = (buffer) => {
     return new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
             { folder: 'cv_uploads', resource_type: 'auto' },
             (error, result) => {
-                if (error) return reject(error);
-                resolve(result);
+                if (error) return reject(error)
+                resolve(result)
             }
-        );
-        // Convertimos el buffer en un stream y lo enviamos
-        uploadStream.end(buffer);
-    });
+        )
+        uploadStream.end(buffer)
+    })
 }
 
-// Método para subir el CV
 const uploadCV = async (req, res) => {
     try {
-        // 1. Validaciones
         if (!req.file) {
             return res.status(400).json({ msg: "Debes subir un archivo PDF obligatorio" })
         }
         if (!req.usuario || !req.usuario._id) {
-            return res.status(401).json({ msg: "No autorizado. Token inválido o sesión expirada" })
+            return res.status(401).json({ msg: "No autorizado. Token invalido o sesion expirada" })
         }
 
         const usuarioID = req.usuario._id
         
-        console.log(`📥 Procesando CV para usuario: ${usuarioID}`);
-
-        // 2. Extracción de Texto (Directo de la RAM - Súper Rápido)
-        let pdfText = "";
+        let pdfText = ""
         try {
-            // req.file.buffer contiene el PDF crudo
-            const pdfData = await pdf(req.file.buffer);
-            pdfText = pdfData.text;
+            const pdfData = await pdf(req.file.buffer)
+            pdfText = pdfData.text
         } catch (readError) {
-            console.error("Error extrayendo texto del PDF:", readError);
-            return res.status(500).json({ msg: "El PDF está corrupto o no se puede leer" });
+            return res.status(500).json({ msg: "El PDF esta corrupto o no se puede leer" })
         }
 
-        // 3. Subida a Cloudinary (Para persistencia)
-        let cloudinaryResult;
+        let cloudinaryResult
         try {
-            cloudinaryResult = await uploadBufferToCloudinary(req.file.buffer);
+            cloudinaryResult = await uploadBufferToCloudinary(req.file.buffer)
         } catch (uploadError) {
-            console.error("Error subiendo a Cloudinary:", uploadError);
-            return res.status(500).json({ msg: "Error al guardar el archivo en la nube" });
+            return res.status(500).json({ msg: "Error al guardar el archivo en la nube" })
         }
 
-        // 4. Guardar en Base de Datos
         const newCV = new CV({
             user: usuarioID,
             fileName: req.file.originalname,
-            filePath: cloudinaryResult.secure_url, // URL pública de Cloudinary
+            filePath: cloudinaryResult.secure_url,
             extractedText: pdfText
         })
 
         await newCV.save()
 
-        // 5. Proceso de IA: Actualización del perfil profesional
-        // (Esto se ejecuta en segundo plano visualmente, aunque aquí usamos await para asegurar consistencia)
         try {
             const profileData = await parseCVToProfile(pdfText)
-            
             if (profileData) {
                 await Usuario.findByIdAndUpdate(usuarioID, {
                     puesto: profileData.puesto || "",
@@ -97,14 +80,11 @@ const uploadCV = async (req, res) => {
         })
 
     } catch (error) {
-        console.error("Error crítico en uploadCV:", error)
+        console.error("Error critico en uploadCV:", error)
         res.status(500).json({ msg: `Error interno: ${error.message}` })
     }
 }
 
-
-
-// Método para iniciar simulación
 const startSimulation = async (req, res) => {
     try {
         const { type, data, cvId } = req.body
@@ -118,26 +98,25 @@ const startSimulation = async (req, res) => {
 
         let contextForAI = ""
 
-        // LÓGICA DE CONTEXTO
         if (type === 'cv') {
             if (!cvId) return res.status(400).json({ msg: "Se requiere el ID del CV" })
-            
             const cv = await CV.findById(cvId)
             if (!cv) return res.status(404).json({ msg: "El CV no existe" })
-            
             if (cv.user.toString() !== usuarioID.toString()) {
                 return res.status(403).json({ msg: "No tienes permiso para usar este CV" })
             }
-
-            contextForAI = `Basado en el siguiente perfil profesional extraído de un CV: ${cv.extractedText}`
+            contextForAI = `Basado en el siguiente perfil profesional extraido de un CV: ${cv.extractedText}`
         } 
         else if (type === 'job_link') {
-            if (!data) return res.status(400).json({ msg: "Debes ingresar la descripción del empleo" })
-            contextForAI = `Basado en esta descripción de trabajo: ${data}`
+            if (!data) return res.status(400).json({ msg: "Debes ingresar la descripcion del empleo" })
+            contextForAI = `Basado en esta descripcion de trabajo: ${data}`
         } 
+        else if (type === 'soft_skills') {
+            contextForAI = `Entrevista de habilidades blandas y comportamiento profesional`
+        }
         else {
-            if (!data) return res.status(400).json({ msg: "Debes ingresar las tecnologías" })
-            contextForAI = `Entrevista técnica enfocada en estas tecnologías: ${data}`
+            if (!data) return res.status(400).json({ msg: "Debes ingresar las tecnologias" })
+            contextForAI = `Entrevista tecnica enfocada en estas tecnologias: ${data}`
         }
 
         const questions = await generateInterviewQuestions(contextForAI, type)
@@ -146,6 +125,8 @@ const startSimulation = async (req, res) => {
             user: usuarioID,
             type,
             contextData: data || 'CV Data',
+            status: 'in_progress',
+            startedAt: new Date(),
             questions: questions.map(q => ({
                 questionText: q.question,
                 category: q.type
@@ -157,17 +138,16 @@ const startSimulation = async (req, res) => {
         res.status(200).json({
             msg: "Entrevista generada correctamente",
             interviewId: interview._id,
-            questions: interview.questions
+            questions: interview.questions,
+            totalQuestions: interview.questions.length
         })
 
     } catch (error) {
         console.error(error)
-        res.status(500).json({ msg: `❌ Error al generar entrevista - ${error.message}` })
+        res.status(500).json({ msg: `Error al generar entrevista - ${error.message}` })
     }
 }
 
-
-// Método para enviar respuestas y calificar
 const submitInterview = async (req, res) => {
     try {
         const { interviewId, answers } = req.body
@@ -192,8 +172,6 @@ const submitInterview = async (req, res) => {
             user_answer: answers[i] || "No respondido"
         }))
 
-        // MODIFICACIÓN: Pasamos el interview.type
-        // Si el tipo es soft_skills activará a Hugging Face
         const results = await evaluateInterviewAnswers(dataForAI, interview.type) 
 
         results.evaluations.forEach((evalItem) => {
@@ -205,66 +183,81 @@ const submitInterview = async (req, res) => {
         })
 
         interview.overallFeedback = results.overallFeedback
+        interview.status = 'completed'
+        interview.completedAt = new Date()
         
         await interview.save()
 
+        const avgScore = results.evaluations.reduce((acc, curr) => acc + curr.score, 0) / results.evaluations.length
+
         res.status(200).json({
-            msg: "Evaluación completada exitosamente",
-            scoreTotal: results.evaluations.reduce((acc, curr) => acc + curr.score, 0) / results.evaluations.length,
+            msg: "Evaluacion completada exitosamente",
+            scoreTotal: Number(avgScore.toFixed(1)),
             feedbackGeneral: interview.overallFeedback,
             detalles: interview.questions
         })
 
     } catch (error) {
         console.error(error)
-        res.status(500).json({ msg: `❌ Error al evaluar entrevista - ${error.message}` })
+        res.status(500).json({ msg: `Error al evaluar entrevista - ${error.message}` })
     }
 }
 
-// ---------------------------------------------------------
-//  HISTORIAL Y DETALLE (Optimizados para tus Vistas)
-// ---------------------------------------------------------
-
-// @desc    Obtener todas las entrevistas (Para la vista de "Tarjetas/Cursos")
-// @route   GET /api/interview/history
 const getAllInterviews = async (req, res) => {
     try {
         if (!req.usuario || !req.usuario._id) {
             return res.status(401).json({ msg: "No autorizado" })
         }
 
-        const interviews = await Interview.find({ user: req.usuario._id })
-            .select('-user -__v') 
-            .sort({ createdAt: -1 })
+        const page = parseInt(req.query.page) || 1
+        const limit = parseInt(req.query.limit) || 20
+        const skip = (page - 1) * limit
+
+        const [interviews, total] = await Promise.all([
+            Interview.find({ user: req.usuario._id })
+                .select('-user -__v')
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit),
+            Interview.countDocuments({ user: req.usuario._id })
+        ])
 
         const interviewsWithStats = interviews.map(interview => {
-            const isCompleted = !!interview.overallFeedback
+            const isCompleted = interview.status === 'completed' || !!interview.overallFeedback
             
-            // Calculamos promedio (0 a 10)
             let averageScore = 0
             if (isCompleted && interview.questions.length > 0) {
                 const totalScore = interview.questions.reduce((acc, q) => acc + (q.score || 0), 0)
                 averageScore = Number((totalScore / interview.questions.length).toFixed(1))
             }
 
-            // Generamos un Título bonito para la tarjeta
-            let displayTitle = "Entrevista Técnica"
-            if(interview.type === 'tech_stack') displayTitle = interview.contextData // Ej: "React, Node.js"
-            else if(interview.type === 'cv') displayTitle = "Simulación basada en CV"
-            else if(interview.type === 'job_link') displayTitle = "Simulación de Oferta Laboral"
+            let displayTitle = "Entrevista Tecnica"
+            if (interview.type === 'tech_stack') displayTitle = interview.contextData
+            else if (interview.type === 'cv') displayTitle = "Simulacion basada en CV"
+            else if (interview.type === 'job_link') displayTitle = "Simulacion de Oferta Laboral"
+            else if (interview.type === 'soft_skills') displayTitle = "Entrevista Soft Skills"
 
             return {
                 _id: interview._id,
-                title: displayTitle,          // Título para la tarjeta (ej: C# Intermedio)
+                title: displayTitle,
                 type: interview.type,
                 createdAt: interview.createdAt,
-                isCompleted,                  // Estado (ej: Completado/En Progreso)
-                averageScore,                 // Score para la barra (0-10)
-                progressPercentage: averageScore * 10 // Por si quieres usar % directo (0-100%)
+                isCompleted,
+                status: interview.status,
+                averageScore,
+                progressPercentage: averageScore * 10
             }
         })
 
-        res.status(200).json(interviewsWithStats)
+        res.status(200).json({
+            interviews: interviewsWithStats,
+            pagination: {
+                page,
+                limit,
+                total,
+                pages: Math.ceil(total / limit)
+            }
+        })
 
     } catch (error) {
         console.error(error)
@@ -272,8 +265,6 @@ const getAllInterviews = async (req, res) => {
     }
 }
 
-// @desc    Obtener detalle completo (Para la vista de "Detalle con Feedback")
-// @route   GET /api/interview/detail/:id
 const getInterviewDetail = async (req, res) => {
     try {
         const { id } = req.params
@@ -289,14 +280,45 @@ const getInterviewDetail = async (req, res) => {
             return res.status(404).json({ msg: "Entrevista no encontrada" })
         }
 
-        // Devolvemos todo el objeto. El front usará:
-        // - interview.overallFeedback (Feedback general)
-        // - interview.questions (Array con preguntas, score individual y aiFeedback)
-        res.status(200).json(interview)
+        const isCompleted = interview.status === 'completed' || !!interview.overallFeedback
+        let averageScore = 0
+        if (isCompleted && interview.questions.length > 0) {
+            const totalScore = interview.questions.reduce((acc, q) => acc + (q.score || 0), 0)
+            averageScore = Number((totalScore / interview.questions.length).toFixed(1))
+        }
+
+        res.status(200).json({
+            ...interview.toObject(),
+            isCompleted,
+            averageScore
+        })
 
     } catch (error) {
         console.error(error)
         res.status(500).json({ msg: "Error al obtener detalles de la entrevista" })
+    }
+}
+
+const deleteInterview = async (req, res) => {
+    try {
+        const { id } = req.params
+
+        if (!req.usuario || !req.usuario._id) {
+            return res.status(401).json({ msg: "No autorizado" })
+        }
+
+        const interview = await Interview.findOne({ _id: id, user: req.usuario._id })
+        if (!interview) {
+            return res.status(404).json({ msg: "Entrevista no encontrada" })
+        }
+
+        await Interview.findByIdAndDelete(id)
+
+        res.status(200).json({ msg: "Entrevista eliminada correctamente" })
+
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: "Error al eliminar la entrevista" })
     }
 }
 
@@ -305,5 +327,6 @@ export {
     startSimulation, 
     submitInterview, 
     getAllInterviews, 
-    getInterviewDetail 
+    getInterviewDetail,
+    deleteInterview
 }

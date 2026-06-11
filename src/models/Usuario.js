@@ -50,6 +50,10 @@ const usuarioSchema = new Schema({
         type:Boolean,
         default:false
     },
+    avatarUrl: {
+        type: String,
+        default: null
+    },
     rol:{
         type:String,
         default:"usuario"

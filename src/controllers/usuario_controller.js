@@ -2,6 +2,7 @@ import Usuario from "../models/Usuario.js"
 import { sendMailToRecoveryPassword, sendMailToRegister } from "../helpers/sendMail.js"
 import { crearTokenJWT } from "../middlewares/JWT.js"
 import mongoose from "mongoose"
+import { uploadBufferToCloudinary } from "../helpers/cloudinary.js"
 
 const registro = async (req,res)=>{
     try {
@@ -149,13 +150,15 @@ const perfil = async (req, res) => {
 
 const actualizarPerfil = async (req,res)=>{
     try {
-        const {id} = req.params
         const {nombre, apellido, direccion, celular, email} = req.body
+        const usuarioId = req.usuario?._id
+
+        if (!usuarioId) return res.status(401).json({ msg: "No autorizado" })
         
-        if( !mongoose.Types.ObjectId.isValid(id) ) return res.status(400).json({msg:`ID inválido: ${id}`})
+        if( !mongoose.Types.ObjectId.isValid(usuarioId) ) return res.status(400).json({msg:`ID inválido: ${usuarioId}`})
         
-        const usuarioBDD = await Usuario.findById(id)
-        if(!usuarioBDD) return res.status(404).json({ msg: `No existe el usuario con ID ${id}` })
+        const usuarioBDD = await Usuario.findById(usuarioId)
+        if(!usuarioBDD) return res.status(404).json({ msg: `No existe el usuario con ID ${usuarioId}` })
         
         if (Object.values(req.body).includes("")) return res.status(400).json({msg:"Debes llenar todos los campos"})
         
@@ -163,12 +166,19 @@ const actualizarPerfil = async (req,res)=>{
             const emailExistente = await Usuario.findOne({email})
             if (emailExistente) return res.status(404).json({msg:`El email ya se encuentra registrado`})  
         }
+
+        let avatarUrl = usuarioBDD.avatarUrl ?? null
+        if (req.file?.buffer) {
+            const uploadResult = await uploadBufferToCloudinary(req.file.buffer, 'profile_photos')
+            avatarUrl = uploadResult.secure_url
+        }
         
         usuarioBDD.nombre = nombre ?? usuarioBDD.nombre
         usuarioBDD.apellido = apellido ?? usuarioBDD.apellido
         usuarioBDD.direccion = direccion ?? usuarioBDD.direccion
         usuarioBDD.celular = celular ?? usuarioBDD.celular
         usuarioBDD.email = email ?? usuarioBDD.email
+        usuarioBDD.avatarUrl = avatarUrl
         
         await usuarioBDD.save()
         res.status(200).json(usuarioBDD)

@@ -8,8 +8,7 @@ const interviewSchema = new Schema({
     },
     type: { 
         type: String, 
-        // AGREGADO: 'soft_skills'
-        enum: ['cv', 'tech_stack', 'job_description', 'link', 'soft_skills'], 
+        enum: ['cv', 'tech_stack', 'job_link', 'soft_skills'], 
         required: true 
     },
     contextData: {
@@ -18,14 +17,26 @@ const interviewSchema = new Schema({
     },
     questions: [{
         questionText: String,
-        // AGREGADO: 'behavioral' para preguntas de comportamiento
         category: { type: String, enum: ['theoretical', 'practical', 'behavioral'] },
         userAnswer: { type: String, default: "" },
         aiFeedback: { type: String, default: "" },
-        score: { type: Number, default: 0 }
+        score: { type: Number, default: 0, min: 0, max: 10 }
     }],
     overallFeedback: {
         type: String,
+        default: null
+    },
+    status: {
+        type: String,
+        enum: ['pending', 'in_progress', 'completed'],
+        default: 'pending'
+    },
+    startedAt: {
+        type: Date,
+        default: null
+    },
+    completedAt: {
+        type: Date,
         default: null
     }
 }, {

@@ -6,12 +6,16 @@ import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import Chat from './models/Chat.js';
 import Usuario from './models/Usuario.js';
+import seedExercises from './seeders/seedExercises.js';
 
 // 1. Configuración de entorno y Base de Datos
 dotenv.config();
 
 // Ejecutamos la conexión (asegúrate que connection() sea async y use process.env.MONGODB_URI)
 await connection();
+
+// Seed exercises
+await seedExercises();
 
 const server = http.createServer(app);
 

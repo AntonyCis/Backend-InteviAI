@@ -3,6 +3,7 @@ import { sendMailToRecoveryPassword, sendMailToRegister } from "../helpers/sendM
 import { crearTokenJWT } from "../middlewares/JWT.js"
 import mongoose from "mongoose"
 import Usuario from "../models/Usuario.js"
+import { uploadBufferToCloudinary } from "../helpers/cloudinary.js"
 
 const registro = async (req,res)=>{
 
@@ -133,11 +134,13 @@ const perfil =(req,res)=>{
 const actualizarPerfil = async (req,res)=>{
 
     try {
-        const {id} = req.params
         const {nombre,apellido,direccion,celular,email} = req.body
-        if( !mongoose.Types.ObjectId.isValid(id) ) return res.status(400).json({msg:`ID inválido: ${id}`})
-        const administradorBDD = await Administrador.findById(id)
-        if(!administradorBDD) return res.status(404).json({ msg: `No existe el veterinario con ID ${id}` })
+        const administradorId = req.administradorHeader._id
+
+        if (!administradorId) return res.status(401).json({ msg: "No autorizado" })
+        if( !mongoose.Types.ObjectId.isValid(administradorId) ) return res.status(400).json({msg:`ID inválido: ${administradorId}`})
+        const administradorBDD = await Administrador.findById(administradorId)
+        if(!administradorBDD) return res.status(404).json({ msg: `No existe el administrador con ID ${administradorId}` })
         if (Object.values(req.body).includes("")) return res.status(400).json({msg:"Debes llenar todos los campos"})
         if (administradorBDD.email !== email)
         {
@@ -147,11 +150,19 @@ const actualizarPerfil = async (req,res)=>{
                 return res.status(404).json({msg:`El email ya se encuentra registrado`})  
             }
         }
+
+        let avatarUrl = administradorBDD.avatarUrl ?? null
+        if (req.file?.buffer) {
+            const uploadResult = await uploadBufferToCloudinary(req.file.buffer, 'profile_photos')
+            avatarUrl = uploadResult.secure_url
+        }
+
         administradorBDD.nombre = nombre ?? administradorBDD.nombre
         administradorBDD.apellido = apellido ?? administradorBDD.apellido
         administradorBDD.direccion = direccion ?? administradorBDD.direccion
         administradorBDD.celular = celular ?? administradorBDD.celular
         administradorBDD.email = email ?? administradorBDD.email
+        administradorBDD.avatarUrl = avatarUrl
         await administradorBDD.save()
         res.status(200).json(administradorBDD)
         
@@ -165,7 +176,7 @@ const actualizarPerfil = async (req,res)=>{
 const actualizarPassword = async (req,res)=>{
     try {
         const administradorBDD = await Administrador.findById(req.administradorHeader._id)
-        if(!administradorBDD) return res.status(404).json({msg:`Lo sentimos, no existe el administrador ${id}`})
+        if(!administradorBDD) return res.status(404).json({msg:"Lo sentimos, no existe el administrador"})
         const verificarPassword = await administradorBDD.matchPassword(req.body.passwordactual)
         if(!verificarPassword) return res.status(404).json({msg:"Lo sentimos, el password actual no es el correcto"})
         administradorBDD.password = await administradorBDD.encryptPassword(req.body.passwordnuevo)

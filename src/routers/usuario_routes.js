@@ -2,6 +2,7 @@ import { Router } from 'express'
 import {actualizarPassword, actualizarPerfil, comprobarTokenPasword, confirmarMail, crearNuevoPassword, login, perfil, recuperarPassword, 
 registro } from '../controllers/usuario_controller.js'
 import { verificarTokenJWT } from '../middlewares/JWT.js'
+import uploadImage from '../middlewares/uploadImage.js'
 
 const router = Router()
 
@@ -17,7 +18,7 @@ router.post('/nuevo-password/:token', crearNuevoPassword)
 
 // Rutas Privadas
 router.get('/perfil', verificarTokenJWT, perfil)
-router.put('/actualizar-perfil/:id', verificarTokenJWT, actualizarPerfil)
-router.put('/actualizar-password/:id', verificarTokenJWT, actualizarPassword)
+router.put('/actualizar-perfil', verificarTokenJWT, uploadImage.single('avatar'), actualizarPerfil)
+router.put('/actualizar-password', verificarTokenJWT, actualizarPassword)
 
 export default router
