@@ -1,7 +1,8 @@
 import sendMail from "../config/nodemailer.js"
 
 
-const sendMailToRegister = (userMail, token) => {
+const sendMailToRegister = (userMail, token, role) => {
+    const typeParam = role ? `?type=${role}` : ''
 
     return sendMail(
         userMail,
@@ -9,7 +10,7 @@ const sendMailToRegister = (userMail, token) => {
         `
             <h1>Confirma tu cuenta</h1>
             <p>Hola, haz clic en el siguiente enlace para confirmar tu cuenta:</p>
-            <a href="${process.env.URL_FRONTEND}confirmar/${token}">
+            <a href="${process.env.URL_FRONTEND}confirmar/${token}${typeParam}">
             Confirmar cuenta
             </a>
             <hr>

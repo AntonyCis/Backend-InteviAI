@@ -16,7 +16,7 @@ const registro = async (req,res)=>{
         nuevoUsuario.password = await nuevoUsuario.encryptPassword(password)
        
         const token = nuevoUsuario.createToken()
-        await sendMailToRegister(email,token)
+        await sendMailToRegister(email,token,'user')
         await nuevoUsuario.save()
         res.status(200).json({msg:"Revisa tu correo electrónico para confirmar tu cuenta"})
 

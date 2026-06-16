@@ -20,7 +20,7 @@ const registro = async (req,res)=>{
         nuevoAdministrador.password = await nuevoAdministrador.encryptPassword(password)
        
         const token = nuevoAdministrador.createToken()
-        await sendMailToRegister(email,token)
+        await sendMailToRegister(email,token,'admin')
         await nuevoAdministrador.save()
         res.status(200).json({msg:"Revisa tu correo electrónico para confirmar tu cuenta"})
 
@@ -465,6 +465,44 @@ const eliminarEjercicio = async (req, res) => {
     }
 }
 
+const seedDemoUsers = async (req, res) => {
+    try {
+        let msg = []
+        const adminExists = await Administrador.findOne({ email: 'admin@interviai.com' })
+        if (!adminExists) {
+            const admin = new Administrador({
+                nombre: 'Admin', apellido: 'Principal',
+                email: 'admin@interviai.com',
+                password: await new Administrador().encryptPassword('Admin123'),
+                confirmEmail: true, rol: 'administrador', status: true
+            })
+            await admin.save()
+            msg.push('Admin creado: admin@interviai.com / Admin123')
+        } else {
+            msg.push('Admin ya existe')
+        }
+
+        const userExists = await Usuario.findOne({ email: 'user@interviai.com' })
+        if (!userExists) {
+            const user = new Usuario({
+                nombre: 'Usuario', apellido: 'Demo',
+                email: 'user@interviai.com',
+                password: await new Usuario().encryptPassword('User123'),
+                confirmEmail: true, rol: 'usuario', status: true
+            })
+            await user.save()
+            msg.push('Usuario creado: user@interviai.com / User123')
+        } else {
+            msg.push('Usuario ya existe')
+        }
+
+        res.status(200).json({ msg })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: `Error: ${error.message}` })
+    }
+}
+
 export {
     registro,
     confirmarMail,
@@ -483,5 +521,6 @@ export {
     obtenerMetricas,
     crearEjercicio,
     editarEjercicio,
-    eliminarEjercicio
+    eliminarEjercicio,
+    seedDemoUsers
 }
