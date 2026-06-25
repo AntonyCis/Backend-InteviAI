@@ -12,7 +12,7 @@ const exerciseSchema = new Schema({
     },
     language: {
         type: String,
-        enum: ['python', 'javascript'],
+        enum: ['python', 'javascript', 'sql'],
         required: true
     },
     difficulty: {

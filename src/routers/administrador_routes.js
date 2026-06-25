@@ -1,7 +1,7 @@
 import {Router} from 'express'
 import { actualizarPassword, actualizarPerfil, comprobarTokenPasword, confirmarMail, crearNuevoPassword, login, perfil, 
 recuperarPassword, registro, obtenerDashboard, obtenerUsuarios, obtenerUsuario, editarUsuario, eliminarUsuario,
-obtenerMetricas, crearEjercicio, editarEjercicio, eliminarEjercicio } from '../controllers/administrador_controller.js'
+obtenerMetricas, crearEjercicio, editarEjercicio, eliminarEjercicio, seedEjercicios } from '../controllers/administrador_controller.js'
 import { verificarTokenJWT } from '../middlewares/JWT.js'
 import uploadImage from '../middlewares/uploadImage.js'
 
@@ -37,6 +37,7 @@ router.delete('/usuarios/:id', verificarTokenJWT, eliminarUsuario)
 router.post('/ejercicios', verificarTokenJWT, crearEjercicio)
 router.put('/ejercicios/:id', verificarTokenJWT, editarEjercicio)
 router.delete('/ejercicios/:id', verificarTokenJWT, eliminarEjercicio)
+router.post('/seed-ejercicios', verificarTokenJWT, seedEjercicios)
 
 
 export default router

@@ -5,6 +5,7 @@ import mongoose from "mongoose"
 import Usuario from "../models/Usuario.js"
 import Interview from "../models/Interview.js"
 import Exercise from "../models/Exercise.js"
+import { exercises } from "../seeders/seedExercises.js"
 import Payment from "../models/Payment.js"
 import Chat from "../models/Chat.js"
 import { uploadBufferToCloudinary } from "../helpers/cloudinary.js"
@@ -465,6 +466,35 @@ const eliminarEjercicio = async (req, res) => {
     }
 }
 
+const seedEjercicios = async (req, res) => {
+    try {
+        const count = await Exercise.countDocuments()
+        if (count > 0) {
+            return res.status(200).json({ msg: `Ya existen ${count} ejercicios. Seed no necesario.` })
+        }
+
+        const result = await Exercise.insertMany(exercises, { ordered: false })
+        const total = await Exercise.countDocuments()
+        res.status(201).json({ msg: `Seed completado. Insertados: ${result.length}. Total: ${total}` })
+    } catch (error) {
+        const details = {}
+        if (error.errors) {
+            for (const [field, err] of Object.entries(error.errors)) {
+                details[field] = err.message
+            }
+        }
+        res.status(500).json({
+            msg: `Error al seedear ejercicios: ${error.message}`,
+            details: Object.keys(details).length > 0 ? details : undefined,
+            writeErrors: error.writeErrors?.map(e => ({
+                index: e.index,
+                code: e.code,
+                message: e.errmsg
+            }))
+        })
+    }
+}
+
 const seedDemoUsers = async (req, res) => {
     try {
         let msg = []
@@ -522,5 +552,6 @@ export {
     crearEjercicio,
     editarEjercicio,
     eliminarEjercicio,
-    seedDemoUsers
+    seedDemoUsers,
+    seedEjercicios
 }

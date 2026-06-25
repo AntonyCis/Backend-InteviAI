@@ -71,6 +71,34 @@ const exercises = [
         ],
         order: 5
     },
+    {
+        title: 'Invertir una cadena',
+        description: 'Escribe una función que reciba una cadena de texto y la devuelva invertida. No está permitido usar slicing ([::-1]) ni el método reverse(). Debes implementar la lógica manualmente con un bucle.',
+        language: 'python',
+        difficulty: 'dificil',
+        goal: 'Practicar bucles, strings y lógica de inversión',
+        hint: 'Itera sobre la cadena original desde el último carácter hasta el primero y ve concatenando.',
+        starterCode: 'def invertir_cadena(cadena):\n    # Escribe tu código aquí\n    pass\n\nprint(invertir_cadena("entrevista"))\n',
+        tests: [
+            { name: 'Invierte "entrevista"', input: null, expectedOutput: 'atsiviertne', isHidden: false },
+            { name: 'Invierte "python"', input: null, expectedOutput: 'nohtyp', isHidden: true },
+            { name: 'Cadena vacía', input: null, expectedOutput: '', isHidden: true }
+        ],
+        order: 6
+    },
+    {
+        title: 'Números primos',
+        description: 'Imprime todos los números primos desde 2 hasta un número N dado. Define N = 50. Un número primo solo es divisible por 1 y por sí mismo.',
+        language: 'python',
+        difficulty: 'dificil',
+        goal: 'Practicar bucles anidados y lógica matemática',
+        hint: 'Para cada número desde 2 hasta N, verifica si es divisible por algún número entre 2 y su raíz cuadrada.',
+        starterCode: 'N = 50\n\n# Encuentra e imprime todos los primos hasta N\n',
+        tests: [
+            { name: 'Primos hasta 50', input: null, expectedOutput: '2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47', isHidden: false }
+        ],
+        order: 7
+    },
 
     // ========================
     // JAVASCRIPT
@@ -141,6 +169,92 @@ const exercises = [
             { name: 'Suma correctamente', input: null, expectedOutput: 'La suma es: 15', isHidden: false }
         ],
         order: 5
+    },
+    {
+        title: 'Palíndromo',
+        description: 'Crea una función llamada esPalindromo que reciba una cadena de texto y devuelva true si es un palíndromo (se lee igual al derecho y al revés), ignorando mayúsculas, espacios y signos de puntuación. Prueba con "Anita lava la tina".',
+        language: 'javascript',
+        difficulty: 'dificil',
+        goal: 'Practicar manipulación de strings, expresiones regulares y lógica',
+        hint: 'Usa toLowerCase(), replace() con regex para limpiar la cadena, luego divide en array, invierte y une.',
+        starterCode: 'function esPalindromo(cadena) {\n    // Escribe tu código aquí\n    \n}\n\nconsole.log(esPalindromo("Anita lava la tina"));\n',
+        tests: [
+            { name: '"Anita lava la tina"', input: null, expectedOutput: 'true', isHidden: false },
+            { name: '"Hola mundo"', input: null, expectedOutput: 'false', isHidden: true },
+            { name: '"Somos o no somos"', input: null, expectedOutput: 'true', isHidden: true }
+        ],
+        order: 6
+    },
+    {
+        title: 'Factorial recursivo',
+        description: 'Escribe una función recursiva llamada factorial que calcule el factorial de un número n. El factorial de n (n!) es el producto de todos los enteros positivos desde 1 hasta n. Prueba con factorial(7).',
+        language: 'javascript',
+        difficulty: 'dificil',
+        goal: 'Practicar recursividad y funciones',
+        hint: 'El caso base es factorial(0) = 1. Para n > 0, factorial(n) = n * factorial(n - 1).',
+        starterCode: 'function factorial(n) {\n    // Escribe tu código aquí\n    \n}\n\nconsole.log(factorial(7));\n',
+        tests: [
+            { name: 'factorial(7)', input: null, expectedOutput: '5040', isHidden: false },
+            { name: 'factorial(0)', input: null, expectedOutput: '1', isHidden: true },
+            { name: 'factorial(5)', input: null, expectedOutput: '120', isHidden: true }
+        ],
+        order: 7
+    },
+
+    // ========================
+    // SQL
+    // ========================
+    {
+        title: 'Empleados con salario mayor al promedio',
+        description: 'Dada una tabla `empleados` con las columnas: id, nombre, salario, departamento_id.\n\nEscribe una consulta SQL que muestre los nombres y salarios de los empleados cuyo salario sea mayor al salario promedio de todos los empleados.',
+        language: 'sql',
+        difficulty: 'dificil',
+        goal: 'Practicar subconsultas y funciones agregadas',
+        hint: 'Usa SELECT con una subconsulta: AVG(salario) para calcular el promedio.',
+        starterCode: '-- Escribe tu consulta SQL aquí\n-- Tabla: empleados(id, nombre, salario, departamento_id)\n\n',
+        tests: [
+            { name: 'Consulta correcta con subconsulta', input: null, expectedOutput: 'SELECT nombre, salario FROM empleados WHERE salario > (SELECT AVG(salario) FROM empleados)', isHidden: false }
+        ],
+        order: 1
+    },
+    {
+        title: 'Ventas totales por categoría',
+        description: 'Dadas las tablas:\n- `productos(id, nombre, categoria, precio)`\n- `ventas(id, producto_id, cantidad, fecha)`\n\nEscribe una consulta SQL que muestre el nombre de la categoría y el monto total vendido (precio * cantidad), ordenado de mayor a menor.',
+        language: 'sql',
+        difficulty: 'dificil',
+        goal: 'Practicar JOIN, GROUP BY, ORDER BY y funciones agregadas',
+        hint: 'Usa INNER JOIN entre ventas y productos, agrupa por categoria y suma precio * cantidad.',
+        starterCode: '-- Escribe tu consulta SQL aquí\n-- Tablas:\n--   productos(id, nombre, categoria, precio)\n--   ventas(id, producto_id, cantidad, fecha)\n\n',
+        tests: [
+            { name: 'JOIN con GROUP BY y ORDER BY', input: null, expectedOutput: 'SELECT p.categoria, SUM(v.cantidad * p.precio) AS total_vendido FROM ventas v JOIN productos p ON v.producto_id = p.id GROUP BY p.categoria ORDER BY total_vendido DESC', isHidden: false }
+        ],
+        order: 2
+    },
+    {
+        title: 'Clientes que nunca han comprado',
+        description: 'Dadas las tablas:\n- `clientes(id, nombre, email)`\n- `pedidos(id, cliente_id, total, fecha)`\n\nEscribe una consulta SQL que muestre el nombre y email de los clientes que nunca han realizado un pedido.',
+        language: 'sql',
+        difficulty: 'dificil',
+        goal: 'Practicar LEFT JOIN o NOT IN / NOT EXISTS',
+        hint: 'Usa LEFT JOIN y filtra WHERE pedidos.id IS NULL, o usa NOT EXISTS con una subconsulta.',
+        starterCode: '-- Escribe tu consulta SQL aquí\n-- Tablas:\n--   clientes(id, nombre, email)\n--   pedidos(id, cliente_id, total, fecha)\n\n',
+        tests: [
+            { name: 'Clientes sin pedidos', input: null, expectedOutput: 'SELECT c.nombre, c.email FROM clientes c LEFT JOIN pedidos p ON c.id = p.cliente_id WHERE p.id IS NULL', isHidden: false }
+        ],
+        order: 3
+    },
+    {
+        title: 'Departamento con mayor salario promedio',
+        description: 'Dadas las tablas:\n- `departamentos(id, nombre)`\n- `empleados(id, nombre, salario, departamento_id)`\n\nEscribe una consulta SQL que muestre el nombre del departamento con el salario promedio más alto.',
+        language: 'sql',
+        difficulty: 'dificil',
+        goal: 'Practicar JOIN, GROUP BY, funciones agregadas y subconsultas',
+        hint: 'Calcula el AVG(salario) por departamento, ordena descendente y usa LIMIT 1.',
+        starterCode: '-- Escribe tu consulta SQL aquí\n-- Tablas:\n--   departamentos(id, nombre)\n--   empleados(id, nombre, salario, departamento_id)\n\n',
+        tests: [
+            { name: 'Departamento con mayor salario promedio', input: null, expectedOutput: 'SELECT d.nombre, AVG(e.salario) AS salario_promedio FROM departamentos d JOIN empleados e ON d.id = e.departamento_id GROUP BY d.nombre ORDER BY salario_promedio DESC LIMIT 1', isHidden: false }
+        ],
+        order: 4
     }
 ]
 
@@ -158,4 +272,5 @@ const seedExercises = async () => {
     }
 }
 
+export { exercises }
 export default seedExercises

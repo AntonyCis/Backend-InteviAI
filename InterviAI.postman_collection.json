@@ -1,0 +1,4259 @@
+{
+  "item": [
+    {
+      "id": "bae26311-8b70-460c-81cf-70549826df6f",
+      "name": "1. Auth (Google OAuth)",
+      "description": {
+        "content": "Autenticacion con Google OAuth 2.0. No requiere JWT.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "1b145f5f-7a09-4687-9352-4a50914d056e",
+          "name": "Inicia login con Google OAuth",
+          "request": {
+            "description": {
+              "content": "Redirige al usuario a Google para autenticacion OAuth 2.0.\n\n**Scope:** profile, email\n\n**Flujo:** El usuario es redirigido a Google -> autoriza -> Google redirige al callback -> se crea/busca usuario -> retorna JWT al frontend.\n\n**No requiere body ni headers.**",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "google"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "ca1e9413-7bf4-42c5-8ab0-a3ff868899c4",
+          "name": "Callback Google OAuth",
+          "request": {
+            "description": {
+              "content": "Endpoint de callback para Google OAuth 2.0.\n\n**No se llama manualmente.** Google redirige aqui despues de que el usuario autoriza.\n\n**Parametros de Google:** code, state (manejados por Passport internamente)\n\n**Redireccion exitosa:** `{URL_FRONTEND}login-success?token=<JWT>&rol=<rol>`\n\n**Redireccion fallida:** `/login`",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "google",
+                "callback"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "3c82e613-5a8f-401a-b7c0-08e33805c81d",
+      "name": "2. Admin - Cuenta",
+      "description": {
+        "content": "Registro, login y gestion de perfil del administrador.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "f593fd58-45a6-416c-a1ff-6a7ddee1e75d",
+          "name": "Registrar Admin",
+          "request": {
+            "description": {
+              "content": "Crea una cuenta de administrador. Envia email de confirmacion.\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| email | string | Si | Correo unico |\n| password | string | Si | Min 6 caracteres |\n| nombre | string | Opcional | Nombre |\n| apellido | string | Opcional | Apellido |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Revisa tu correo electronico para confirmar tu cuenta\" }\n```\n\n**Errores:** 400 (campos vacios, email duplicado), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "registro"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@interviai.com\",\n  \"password\": \"Admin123\",\n  \"nombre\": \"Admin\",\n  \"apellido\": \"Principal\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "f15fd035-fd5c-4b57-b494-5d7c0c59bdd8",
+          "name": "Confirmar Email Admin",
+          "request": {
+            "description": {
+              "content": "Confirma la cuenta de administrador.\n\n**URL Params:** `token` - Token enviado por email\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Cuenta confirmada, ya puedes iniciar sesion\" }\n```\n**Errores:** 404 (token invalido o ya confirmado), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "confirmar",
+                "{{token}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "337bceaa-63be-40b1-9a0a-81b6b5c436f7",
+          "name": "Login Admin",
+          "request": {
+            "description": {
+              "content": "Inicia sesion como administrador.\n    \n**Headers**\n| Key | Value |\n|-----|-------|\n| Content-Type | application/json |\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| email | string | Si | Correo del administrador |\n| password | string | Si | Contrasena |\n\n**Respuesta exitosa (200)**\n```json\n{\n  \"token\": \"<JWT>\",\n  \"rol\": \"administrador\",\n  \"nombre\": \"Admin\",\n  \"apellido\": \"Principal\",\n  \"_id\": \"6a30c3b0a3fe43043276dd91\",\n  \"email\": \"admin@interviai.com\"\n}\n```\n\n**Errores**\n| Codigo | Mensaje |\n|--------|---------|\n| 404 | Debes llenar todos los campos |\n| 404 | El usuario no se encuentra registrado |\n| 403 | Debes verificar tu cuenta antes de iniciar sesion |\n| 401 | El password no es correcto |",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@interviai.com\",\n  \"password\": \"Admin123\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "75365f0c-6500-4669-a3b0-3f2bf99d6e63",
+                "type": "text/javascript",
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) {",
+                  "    pm.collectionVariables.set('token_admin', json.token);",
+                  "    console.log('Token token_admin guardado');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6ff08c0d-84a8-4f48-874e-7dcf61d37786",
+          "name": "Recuperar Password",
+          "request": {
+            "description": {
+              "content": "Solicita recuperacion de contrasena. Envia email con token.\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| email | string | Si | Correo registrado |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Revisa tu correo electronico para reestablecer tu cuenta\" }\n```\n**Errores:** 400 (email vacio), 404 (no registrado), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "recuperar-password"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@interviai.com\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "eae0b36f-1a59-4d9b-9453-dceb2e0d5ff3",
+          "name": "Validar Token Recuperacion",
+          "request": {
+            "description": {
+              "content": "Valida que el token de recuperacion sea correcto.\n\n**URL Params:** `token` - Token recibido por email\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Token confirmado, ya puedes crear tu nuevo password\" }\n```\n**Errores:** 404 (token invalido), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "recuperar-password",
+                "{{token}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "b7f3c761-b6e4-45cc-afde-471d137f0770",
+          "name": "Nuevo Password",
+          "request": {
+            "description": {
+              "content": "Establece nueva contrasena con token de recuperacion.\n\n**URL Params:** `token` - Token recibido por email\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| password | string | Si | Nueva contrasena |\n| confirmpassword | string | Si | Debe coincidir con password |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Felicitaciones, ya puedes iniciar sesion con tu nuevo password\" }\n```\n**Errores:** 404 (campos vacios, passwords no coinciden, token invalido), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "nuevo-password",
+                "{{token}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"Nuevo123\",\n  \"confirmpassword\": \"Nuevo123\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "e83416c4-65ca-43f8-94dc-c6c83280469e",
+          "name": "Ver Perfil",
+          "request": {
+            "description": {
+              "content": "Obtiene el perfil del usuario/admin autenticado.\n\n**Headers:** `Authorization: Bearer <token_admin/user>`\n\n**Respuesta (200)**\n```json\n{\n  \"_id\": \"...\",\n  \"nombre\": \"...\",\n  \"apellido\": \"...\",\n  \"email\": \"...\",\n  \"rol\": \"administrador\",\n  \"avatarUrl\": \"...\",\n  ...\n}\n```\n**Errores:** 401 (token no proporcionado o invalido)",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "perfil"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "fc476e72-f8cb-4fec-9e49-a75124ce377a",
+          "name": "Actualizar Perfil",
+          "request": {
+            "description": {
+              "content": "Actualiza el perfil. Soporta upload de avatar.\n\n**Headers:** `Authorization: Bearer <token_admin/user>`\n\n**Body (multipart/form-data)**\n| Campo | Tipo | Descripcion |\n|-------|------|-------------|\n| nombre | text | Nombre |\n| apellido | text | Apellido |\n| email | text | Email |\n| direccion | text | Direccion |\n| celular | text | Celular |\n| avatar | file | Imagen (se sube a Cloudinary) |\n\n**Respuesta (200):** Objeto completo del perfil actualizado\n**Errores:** 400 (campos vacios, email duplicado), 401, 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "actualizar-perfil"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Admin\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "85ab9414-8155-485f-b954-d7ab831f6820",
+          "name": "Cambiar Password",
+          "request": {
+            "description": {
+              "content": "Cambia la contrasena del usuario/admin.\n\n**Headers:** `Authorization: Bearer <token_admin/user>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| passwordactual | string | Si | Contrasena actual |\n| passwordnuevo | string | Si | Nueva contrasena |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Password actualizado correctamente\" }\n```\n**Errores:** 404 (password actual incorrecto, usuario no existe), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "actualizar-password"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passwordactual\": \"Admin123\",\n  \"passwordnuevo\": \"Nuevo123\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "5424b6f2-ee70-45aa-8353-944ad328559c",
+      "name": "3. Admin - Dashboard y Metricas",
+      "description": {
+        "content": "Estadisticas del sistema.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "0437e8b3-dce4-4862-b76e-21df3eb2b7f5",
+          "name": "Dashboard Basico",
+          "request": {
+            "description": {
+              "content": "Estadisticas resumidas del sistema.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**Respuesta (200)**\n```json\n{\n  \"stats\": { \"administradores\": 1, \"usuarios\": 5 },\n  \"dataReciente\": { \"ultimosRegistros\": [...] }\n}\n```\n**Errores:** 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "dashboard"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "07901781-50dd-49d3-b415-3b031b4591f5",
+          "name": "Metricas Avanzadas",
+          "request": {
+            "description": {
+              "content": "Estadisticas completas del sistema: entrevistas por estado y tipo, donaciones totales, ejercicios, usuarios activos, crecimiento mensual.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**Respuesta (200)**\n```json\n{\n  \"usuarios\": { \"total\": 5, \"nuevoUltimoMes\": 2 },\n  \"administradores\": { \"total\": 1 },\n  \"entrevistas\": {\n    \"porStatus\": { \"pending\": 0, \"in_progress\": 1, \"completed\": 3 },\n    \"porTipo\": { \"cv\": 1, \"tech_stack\": 2, \"job_link\": 0, \"soft_skills\": 1 },\n    \"completadasUltimoMes\": 2\n  },\n  \"ejercicios\": { \"total\": 10 },\n  \"donaciones\": { \"total\": 3, \"montoTotal\": 45 },\n  \"usuariosActivos\": 3\n}\n```\n**Errores:** 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "metricas"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "187e96b8-cfcc-4f24-b6fd-8b678e1c0f51",
+      "name": "4. Admin - Gestion de Usuarios",
+      "description": {
+        "content": "CRUD completo de usuarios: listar, buscar, ver detalle, editar y eliminar.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "50a4133e-9e2a-4960-a812-33825b539faa",
+          "name": "Listar Usuarios",
+          "request": {
+            "description": {
+              "content": "Lista todos los usuarios con paginacion, busqueda y filtros.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**Query Params**\n| Param | Tipo | Default | Descripcion |\n|-------|------|---------|-------------|\n| page | number | 1 | Numero de pagina |\n| limit | number | 10 | Resultados por pagina |\n| q | string | - | Busqueda por nombre, apellido o email |\n| rol | string | - | Filtrar por rol (usuario/administrador) |\n| status | string | - | Filtrar por estado (true/false) |\n\n**Respuesta (200)**\n```json\n{\n  \"usuarios\": [{ \"_id\": \"...\", \"nombre\": \"...\", \"email\": \"...\", \"rol\": \"usuario\" }],\n  \"total\": 5,\n  \"page\": 1,\n  \"totalPages\": 1\n}\n```\n**Errores:** 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "usuarios?page=1&limit=10"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "6322d652-fbbc-448b-8d48-b4c0aa315313",
+          "name": "Ver Usuario",
+          "request": {
+            "description": {
+              "content": "Detalle completo de un usuario con sus entrevistas, donaciones y chat.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**URL Params:** `id` - MongoDB ID del usuario\n\n**Respuesta (200)**\n```json\n{\n  \"usuario\": { \"_id\": \"...\", \"nombre\": \"...\", \"email\": \"...\", \"rol\": \"usuario\" },\n  \"entrevistas\": [...],\n  \"totalEntrevistas\": 4,\n  \"donaciones\": [...],\n  \"totalDonado\": 25,\n  \"mensajes\": [...]\n}\n```\n**Errores:** 400 (ID invalido), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "usuarios",
+                "{{user_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "6eadc2ad-8395-4c3a-a1fc-aed0c74be30b",
+          "name": "Editar Usuario",
+          "request": {
+            "description": {
+              "content": "Modifica datos de un usuario: nombre, email, rol, estado, bio.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**URL Params:** `id` - MongoDB ID del usuario\n\n**Body (JSON) - Todos opcionales**\n| Campo | Tipo | Descripcion |\n|-------|------|-------------|\n| nombre | string | Nuevo nombre |\n| apellido | string | Nuevo apellido |\n| email | string | Nuevo email (unico) |\n| direccion | string | Nueva direccion |\n| celular | string | Nuevo celular |\n| rol | string | usuario / administrador |\n| status | boolean | true = activo, false = inactivo |\n| bio | string | Nueva biografia |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Usuario actualizado\", \"usuario\": {...} }\n```\n**Errores:** 400 (ID invalido, email duplicado), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "usuarios",
+                "{{user_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Editado\",\n  \"rol\": \"usuario\",\n  \"status\": true\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "90f69488-cf5b-497d-8600-86d5600cc7a6",
+          "name": "Eliminar Usuario",
+          "request": {
+            "description": {
+              "content": "Elimina permanentemente un usuario del sistema.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**URL Params:** `id` - MongoDB ID del usuario\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Usuario eliminado correctamente\" }\n```\n**Errores:** 400 (ID invalido), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "usuarios",
+                "{{user_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "2732c98e-820e-48fe-838e-e4a1072cc252",
+      "name": "5. Admin - Gestion de Ejercicios",
+      "description": {
+        "content": "CRUD de ejercicios de programacion (crear, editar, eliminar).",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "e5c9eb8b-8660-495c-a6fb-c117a58b6dc2",
+          "name": "Crear Ejercicio",
+          "request": {
+            "description": {
+              "content": "Crea un nuevo ejercicio de programacion.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| title | string | Si | Titulo del ejercicio |\n| description | string | Si | Descripcion |\n| language | string | Si | python o javascript |\n| goal | string | Si | Objetivo de aprendizaje |\n| difficulty | string | No | muy_facil, facil, medio, dificil |\n| hint | string | No | Pista |\n| starterCode | string | No | Codigo inicial |\n| tests | array | No | [{ name, input, expectedOutput, isHidden }] |\n| order | number | No | Orden de visualizacion |\n\n**Respuesta (201)**\n```json\n{ \"msg\": \"Ejercicio creado\", \"ejercicio\": {...} }\n```\n**Errores:** 400 (campos requeridos faltantes), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "ejercicios"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Nuevo\",\n  \"description\": \"Desc\",\n  \"language\": \"javascript\",\n  \"difficulty\": \"facil\",\n  \"goal\": \"Aprender\",\n  \"tests\": [\n    {\n      \"name\": \"T1\",\n      \"expectedOutput\": \"ok\"\n    }\n  ]\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "eb453638-475e-4ed4-9176-f7566a9624b0",
+          "name": "Editar Ejercicio",
+          "request": {
+            "description": {
+              "content": "Actualiza un ejercicio existente.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**URL Params:** `id` - MongoDB ID del ejercicio\n\n**Body (JSON) - Solo campos a modificar**\nIgual que crear ejercicio, todos opcionales.\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Ejercicio actualizado\", \"ejercicio\": {...} }\n```\n**Errores:** 400 (ID invalido), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "ejercicios",
+                "{{exercise_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Editado\",\n  \"difficulty\": \"medio\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "0112827d-2485-4aa4-b2bc-dae756d91ca5",
+          "name": "Eliminar Ejercicio",
+          "request": {
+            "description": {
+              "content": "Elimina permanentemente un ejercicio.\n\n**Headers:** `Authorization: Bearer <token_admin>`\n\n**URL Params:** `id` - MongoDB ID del ejercicio\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Ejercicio eliminado correctamente\" }\n```\n**Errores:** 400 (ID invalido), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "ejercicios",
+                "{{exercise_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "5e98b212-ce96-4f39-a82c-24e2bde15133",
+      "name": "6. Usuario - Cuenta",
+      "description": {
+        "content": "Registro, login y gestion de perfil del usuario.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "239a9bb4-bfab-45d3-b868-2ca45c7a80f4",
+          "name": "Registrar Usuario",
+          "request": {
+            "description": {
+              "content": "Crea una cuenta de usuario. Envia email de confirmacion.\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| email | string | Si | Correo unico |\n| password | string | Si | Min 6 caracteres |\n| nombre | string | Opcional | Nombre |\n| apellido | string | Opcional | Apellido |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Revisa tu correo electronico para confirmar tu cuenta\" }\n```\n**Errores:** 400 (campos vacios, email duplicado), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "registro"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@interviai.com\",\n  \"password\": \"User123\",\n  \"nombre\": \"Usuario\",\n  \"apellido\": \"Demo\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "9c442a6d-51a7-4bef-a6e3-48ecd729a26d",
+          "name": "Confirmar Email",
+          "request": {
+            "description": {
+              "content": "Confirma la cuenta de usuario.\n\n**URL Params:** `token` - Token enviado por email\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Cuenta confirmada, ya puedes iniciar sesion\" }\n```\n**Errores:** 404 (token invalido o ya confirmado), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "confirmar",
+                "{{token}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "f669f5bd-567b-4079-bbb7-cf1cac751756",
+          "name": "Login Usuario",
+          "request": {
+            "description": {
+              "content": "Inicia sesion como usuario regular.\n\n**Headers**\n| Key | Value |\n|-----|-------|\n| Content-Type | application/json |\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| email | string | Si | Correo del usuario |\n| password | string | Si | Contrasena |\n\n**Respuesta exitosa (200)**\n```json\n{\n  \"token\": \"<JWT>\",\n  \"rol\": \"usuario\",\n  \"nombre\": \"Usuario\",\n  \"apellido\": \"Demo\",\n  \"_id\": \"6a30c3b1a3fe43043276dd95\",\n  \"email\": \"user@interviai.com\"\n}\n```\n\n**Errores**\n| Codigo | Mensaje |\n|--------|---------|\n| 404 | El usuario no se encuentra registrado |\n| 403 | Debes verificar tu cuenta antes de iniciar sesion |\n| 401 | El password no es correcto |",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@interviai.com\",\n  \"password\": \"User123\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "78363e5d-8341-46e0-9749-cb55313f9006",
+                "type": "text/javascript",
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) {",
+                  "    pm.collectionVariables.set('token_user', json.token);",
+                  "    console.log('Token token_user guardado');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "352bfb15-3a2a-44ee-9a9e-87208b38b074",
+          "name": "Recuperar Password",
+          "request": {
+            "description": {
+              "content": "Solicita recuperacion de contrasena. Envia email con token.\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| email | string | Si | Correo registrado |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Revisa tu correo electronico para reestablecer tu cuenta\" }\n```\n**Errores:** 400 (email vacio), 404 (no registrado), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "recuperar-password"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@interviai.com\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "50094b3e-0880-4237-a3df-a174fdbb70a4",
+          "name": "Validar Token Recuperacion",
+          "request": {
+            "description": {
+              "content": "Valida que el token de recuperacion sea correcto.\n\n**URL Params:** `token` - Token recibido por email\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Token confirmado, ya puedes crear tu nuevo password\" }\n```\n**Errores:** 404 (token invalido), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "recuperar-password",
+                "{{token}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "c7b6ad34-7355-4e5c-a0da-98c5d3ba2cd9",
+          "name": "Nuevo Password",
+          "request": {
+            "description": {
+              "content": "Establece nueva contrasena con token de recuperacion.\n\n**URL Params:** `token` - Token recibido por email\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| password | string | Si | Nueva contrasena |\n| confirmpassword | string | Si | Debe coincidir con password |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Felicitaciones, ya puedes iniciar sesion con tu nuevo password\" }\n```\n**Errores:** 404 (campos vacios, passwords no coinciden, token invalido), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "nuevo-password",
+                "{{token}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"Nuevo123\",\n  \"confirmpassword\": \"Nuevo123\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "9202e001-a7a1-4e0c-8e43-6360a07c484c",
+          "name": "Ver Perfil",
+          "request": {
+            "description": {
+              "content": "Obtiene el perfil del usuario/admin autenticado.\n\n**Headers:** `Authorization: Bearer <token_admin/user>`\n\n**Respuesta (200)**\n```json\n{\n  \"_id\": \"...\",\n  \"nombre\": \"...\",\n  \"apellido\": \"...\",\n  \"email\": \"...\",\n  \"rol\": \"administrador\",\n  \"avatarUrl\": \"...\",\n  ...\n}\n```\n**Errores:** 401 (token no proporcionado o invalido)",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "perfil"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "71f99a13-09f2-41ad-af58-bc60e5d7724f",
+          "name": "Actualizar Perfil",
+          "request": {
+            "description": {
+              "content": "Actualiza el perfil. Soporta upload de avatar.\n\n**Headers:** `Authorization: Bearer <token_admin/user>`\n\n**Body (multipart/form-data)**\n| Campo | Tipo | Descripcion |\n|-------|------|-------------|\n| nombre | text | Nombre |\n| apellido | text | Apellido |\n| email | text | Email |\n| direccion | text | Direccion |\n| celular | text | Celular |\n| avatar | file | Imagen (se sube a Cloudinary) |\n\n**Respuesta (200):** Objeto completo del perfil actualizado\n**Errores:** 400 (campos vacios, email duplicado), 401, 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "actualizar-perfil"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "192c91fd-5eac-46a5-a230-09e6126a3285",
+          "name": "Cambiar Password",
+          "request": {
+            "description": {
+              "content": "Cambia la contrasena del usuario/admin.\n\n**Headers:** `Authorization: Bearer <token_admin/user>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| passwordactual | string | Si | Contrasena actual |\n| passwordnuevo | string | Si | Nueva contrasena |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Password actualizado correctamente\" }\n```\n**Errores:** 404 (password actual incorrecto, usuario no existe), 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "user",
+                "actualizar-password"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passwordactual\": \"User123\",\n  \"passwordnuevo\": \"Nuevo123\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "9bf95724-0b57-4579-816e-b43e484a8ad1",
+      "name": "7. Entrevistas con IA",
+      "description": {
+        "content": "Subir CV, iniciar simulaciones de entrevista, enviar respuestas y ver resultados evaluados por IA.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "4a9d9ea4-54ba-4a2c-b765-0db031489d79",
+          "name": "Iniciar Entrevista",
+          "request": {
+            "description": {
+              "content": "Genera una entrevista con IA segun el tipo seleccionado.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| type | string | Si | cv, tech_stack, job_link, soft_skills |\n| data | string | Condicional | Tecnologias (tech_stack) o descripcion empleo (job_link) |\n| cvId | string | Si type=cv | ID del CV subido |\n\n**Respuesta (200)**\n```json\n{\n  \"msg\": \"Entrevista generada correctamente\",\n  \"interviewId\": \"<ID>\",\n  \"questions\": [{ \"questionText\": \"...\", \"category\": \"...\" }],\n  \"totalQuestions\": 5\n}\n```\n**Errores:** 400 (tipo requerido, falta data/cvId), 401, 403 (CV ajeno), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "interview",
+                "start"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"tech_stack\",\n  \"data\": \"React, Node.js, MongoDB\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "23a661c9-9e09-4b8a-9c58-23ac92cf5012",
+          "name": "Enviar Respuestas",
+          "request": {
+            "description": {
+              "content": "Envia las respuestas de la entrevista. La IA evalua cada pregunta.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| interviewId | string | Si | ID de la entrevista |\n| answers | string[] | Si | Array de respuestas, una por pregunta |\n\n**Respuesta (200)**\n```json\n{\n  \"msg\": \"Evaluacion completada exitosamente\",\n  \"scoreTotal\": 7.5,\n  \"feedbackGeneral\": \"Buen desempeno general...\",\n  \"detalles\": [{\n    \"questionText\": \"...\",\n    \"category\": \"theoretical\",\n    \"userAnswer\": \"...\",\n    \"aiFeedback\": \"...\",\n    \"score\": 8\n  }]\n}\n```\n**Errores:** 400 (datos incorrectos), 401, 403, 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "interview",
+                "submit"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interviewId\": \"{{interview_id}}\",\n  \"answers\": [\n    \"R1\",\n    \"R2\",\n    \"R3\"\n  ]\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "50088208-0f92-4fda-9146-632ec990ec3f",
+          "name": "Historial Entrevistas",
+          "request": {
+            "description": {
+              "content": "Historial de entrevistas del usuario con paginacion.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Query Params:** `page` (default 1), `limit` (default 20)\n\n**Respuesta (200)**\n```json\n{\n  \"interviews\": [{\n    \"_id\": \"...\",\n    \"title\": \"Entrevista Tecnica\",\n    \"type\": \"tech_stack\",\n    \"status\": \"completed\",\n    \"averageScore\": 7.5,\n    \"progressPercentage\": 100,\n    \"createdAt\": \"2026-06-16T00:00:00.000Z\"\n  }],\n  \"pagination\": { \"page\": 1, \"limit\": 20, \"total\": 4, \"pages\": 1 }\n}\n```\n**Errores:** 401, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "interview",
+                "history?page=1&limit=20"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "0b6838ad-8551-4df0-9c4b-1806c70cebc3",
+          "name": "Detalle Entrevista",
+          "request": {
+            "description": {
+              "content": "Detalle completo de una entrevista con preguntas, respuestas y feedback IA.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**URL Params:** `id` - MongoDB ID de la entrevista\n\n**Respuesta (200)**\n```json\n{\n  \"_id\": \"...\",\n  \"type\": \"tech_stack\",\n  \"status\": \"completed\",\n  \"overallFeedback\": \"...\",\n  \"averageScore\": 7.5,\n  \"questions\": [{\n    \"questionText\": \"...\",\n    \"category\": \"theoretical\",\n    \"userAnswer\": \"...\",\n    \"aiFeedback\": \"...\",\n    \"score\": 8\n  }]\n}\n```\n**Errores:** 401, 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "interview",
+                "detail",
+                "{{interview_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "4f43c41a-94ad-4a6c-8c87-b62611635ebc",
+          "name": "Eliminar Entrevista",
+          "request": {
+            "description": {
+              "content": "Elimina una entrevista del historial.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**URL Params:** `id` - MongoDB ID de la entrevista\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Entrevista eliminada correctamente\" }\n```\n**Errores:** 401, 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "interview",
+                "{{interview_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "744a8d6d-73a0-435d-9cc7-e28d306a88b4",
+      "name": "8. Donaciones (Stripe)",
+      "description": {
+        "content": "Procesar donaciones y ver historial de pagos.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "09964fb2-de9d-408e-a2ef-5f34f430fa25",
+          "name": "Realizar Donacion",
+          "request": {
+            "description": {
+              "content": "Procesa un pago de donacion via Stripe.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| paymentMethodId | string | Si | ID de Stripe PaymentMethod |\n| amount | number | Si | Monto en USD (ej: 10 = $10.00) |\n| mensaje | string | No | Mensaje de apoyo |\n\n**Respuesta (200)**\n```json\n{ \"msg\": \"Muchas gracias por tu donacion!\", \"isSupporter\": true }\n```\n**Errores:** 400 (faltan datos, pago fallido), 401, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "donation",
+                "donate"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentMethodId\": \"pm_card_visa\",\n  \"amount\": 10,\n  \"mensaje\": \"Apoyo\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "f79570bc-08db-4c92-8a59-08544889daf3",
+          "name": "Historial Donaciones",
+          "request": {
+            "description": {
+              "content": "Historial de donaciones del usuario.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Respuesta (200)**\n```json\n[{ \"_id\": \"...\", \"amount\": 10, \"currency\": \"usd\", \"status\": \"succeeded\", \"mensaje\": \"...\", \"createdAt\": \"...\" }]\n```\n**Errores:** 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "donation",
+                "history"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "cb0f1bca-ccab-4726-8c3f-33e661da3140",
+      "name": "9. Chat de Soporte",
+      "description": {
+        "content": "Historial de mensajes del chat. La mensajeria en tiempo real usa Socket.IO.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "1aad0f54-e68f-4cb4-af9f-8b575c4ebce1",
+          "name": "Historial Chat (REST)",
+          "request": {
+            "description": {
+              "content": "Mensajes del chat de soporte. Ordenados del mas antiguo al mas reciente.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Nota:** El chat en tiempo real usa WebSockets (Socket.IO) - no disponible en Vercel serverless.\n\n**Respuesta (200)**\n```json\n[{\n  \"_id\": \"...\",\n  \"user\": \"<user_id>\",\n  \"message\": \"Hola, necesito ayuda\",\n  \"senderRole\": \"user\",\n  \"createdAt\": \"2026-06-16T00:00:00.000Z\"\n}]\n```\n**Errores:** 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "chat",
+                "history"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "a44fda3e-7fae-47c0-a769-b701addb426b",
+      "name": "10. Ejercicios de Programacion",
+      "description": {
+        "content": "Listar ejercicios, ver detalle y ejecutar codigo contra tests.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "aeb4e4c2-7ad9-4fd9-8677-3739328707a1",
+          "name": "Listar Ejercicios",
+          "request": {
+            "description": {
+              "content": "Lista todos los ejercicios de programacion. Filtro opcional por lenguaje.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Query Params:** `language` (opcional) - javascript o python\n\n**Respuesta (200)**\n```json\n[{\n  \"_id\": \"...\",\n  \"title\": \"Par o impar\",\n  \"description\": \"Define un numero y muestra si es par o impar\",\n  \"language\": \"javascript\",\n  \"difficulty\": \"facil\",\n  \"goal\": \"Usar condicionales if/else\",\n  \"hint\": \"Usa el operador %\",\n  \"starterCode\": \"// Define un numero\\n...\",\n  \"tests\": [{ \"name\": \"Test 1\", \"expectedOutput\": \"7 es impar\", \"isHidden\": false }],\n  \"order\": 2\n}]\n```\n**Errores:** 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "exercise"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "352bdca8-924f-4f61-a381-3ef37a10b907",
+          "name": "Ver Ejercicio",
+          "request": {
+            "description": {
+              "content": "Detalle de un ejercicio especifico.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**URL Params:** `id` - MongoDB ID del ejercicio\n\n**Respuesta (200):** Objeto del ejercicio (mismo formato que listar)\n**Errores:** 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "exercise",
+                "{{exercise_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "id": "9dac45ea-8221-44d6-abd0-21b797865d51",
+          "name": "Ejecutar Codigo",
+          "request": {
+            "description": {
+              "content": "Ejecuta codigo contra los tests del ejercicio. Soporta JavaScript y Python.\n\n**Headers:** `Authorization: Bearer <token_user>`\n\n**Body (JSON)**\n| Campo | Tipo | Requerido | Descripcion |\n|-------|------|-----------|-------------|\n| id | string | Si | ID del ejercicio |\n| code | string | Si | Codigo fuente a ejecutar |\n\n**Respuesta (200)**\n```json\n{\n  \"results\": [{\n    \"name\": \"Test 1\",\n    \"passed\": true,\n    \"expected\": \"7 es impar\",\n    \"actual\": \"7 es impar\",\n    \"feedback\": \"Correcto\",\n    \"isHidden\": false\n  }],\n  \"allPassed\": true,\n  \"language\": \"javascript\"\n}\n```\n**Errores:** 400 (faltan datos), 404, 500",
+              "type": "text/markdown"
+            },
+            "url": {
+              "path": [
+                "api",
+                "exercise",
+                "run"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "members",
+                  "value": [
+                    {
+                      "key": "members",
+                      "value": []
+                    },
+                    {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "key": "reference",
+                  "value": {
+                    "members": {
+                      "key": "members",
+                      "value": []
+                    },
+                    "reference": {
+                      "key": "reference",
+                      "value": {}
+                    },
+                    "Type": {
+                      "key": "Type",
+                      "value": {
+                        "_postman_propertyName": "QueryParam",
+                        "_postman_propertyIndexKey": "key",
+                        "_postman_propertyAllowsMultipleValues": true
+                      }
+                    },
+                    "_postman_listIndexKey": {
+                      "key": "_postman_listIndexKey",
+                      "value": "key"
+                    },
+                    "_postman_listAllowsMultipleValues": {
+                      "key": "_postman_listAllowsMultipleValues",
+                      "value": true
+                    }
+                  }
+                },
+                {
+                  "key": "Type",
+                  "value": {
+                    "_postman_propertyName": "QueryParam",
+                    "_postman_propertyIndexKey": "key",
+                    "_postman_propertyAllowsMultipleValues": true
+                  }
+                },
+                {
+                  "key": "_postman_listIndexKey",
+                  "value": "key"
+                },
+                {
+                  "key": "_postman_listAllowsMultipleValues",
+                  "value": true
+                }
+              ],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{exercise_id}}\",\n  \"code\": \"console.log(\\\"test\\\")\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        }
+      ],
+      "event": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "type": "any",
+      "value": "https://backendinterviai.vercel.app",
+      "key": "base_url"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "token_admin"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "token_user"
+    }
+  ],
+  "info": {
+    "_postman_id": "0e1d45cb-b85a-4858-b606-b21d7a871dc0",
+    "name": "InterviAI API Docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "# Backend InterviAI - Documentacion de API\n\n**URL Base:** `https://backendinterviai.vercel.app`\n\n## Autenticacion\nLa mayoria de endpoints protegidos requieren JWT en el header:\n```\nAuthorization: Bearer <token>\n```\n\n## Variables de coleccion\n| Variable | Descripcion |\n|----------|-------------|\n| base_url | URL del backend |\n| token_admin | JWT del admin (se guarda automaticamente al hacer login) |\n| token_user | JWT del usuario (se guarda automaticamente al hacer login) |\n\n## Credenciales de prueba\n| Rol | Email | Password |\n|-----|-------|----------|\n| Admin | admin@interviai.com | Admin123 |\n| Usuario | user@interviai.com | User123 |\n\n## Codigos de error globales\n| Codigo | Significado |\n|--------|-------------|\n| 400 | Datos invalidos, ID mal formado, email duplicado |\n| 401 | Token no proporcionado, token invalido o expirado |\n| 403 | Email no confirmado, permiso denegado |\n| 404 | Recurso no encontrado, endpoint inexistente |\n| 500 | Error interno del servidor |",
+      "type": "text/plain"
+    }
+  }
+}

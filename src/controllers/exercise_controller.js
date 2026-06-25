@@ -38,6 +38,8 @@ const ejecutarCodigo = async (req, res) => {
 
         if (language === 'javascript') {
             results = runJavaScriptTests(code, tests, title)
+        } else if (language === 'sql') {
+            results = runSQLTests(code, tests)
         } else {
             results = runPythonTestsSync(code, tests, title)
         }
@@ -371,6 +373,44 @@ function evaluateCondition(condition, vars, evaluateExpr) {
     }
 
     return Boolean(evaluateExpr(condition))
+}
+
+function normalizeSQL(sql) {
+    return sql
+        .toLowerCase()
+        .replace(/;$/g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/\(\s/g, '(')
+        .replace(/\s\)/g, ')')
+        .trim()
+}
+
+function runSQLTests(code, tests) {
+    return tests.map((test) => {
+        try {
+            const userNormalized = normalizeSQL(code)
+            const expectedNormalized = normalizeSQL(test.expectedOutput)
+            const passed = userNormalized === expectedNormalized
+
+            return {
+                name: test.name,
+                passed,
+                expected: test.expectedOutput.trim(),
+                actual: code.trim(),
+                feedback: passed ? 'Consulta correcta' : 'La consulta no coincide con la solución esperada. Revisa la sintaxis y la lógica.',
+                isHidden: test.isHidden
+            }
+        } catch (error) {
+            return {
+                name: test.name,
+                passed: false,
+                expected: test.expectedOutput.trim(),
+                actual: code.trim(),
+                feedback: `Error: ${error.message}`,
+                isHidden: test.isHidden
+            }
+        }
+    })
 }
 
 const formatValue = (value) => {
